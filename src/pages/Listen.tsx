@@ -39,7 +39,7 @@ export function Listen() {
           await sleep(gap * 1000)
           if (!alive()) return
           setStage(1)
-          await speak(c.back, 'ja')
+          await speak(c.back.replace('※', ''), 'ja')
           await sleep(500)
           if (!alive()) return
           setStage(2)
@@ -52,7 +52,7 @@ export function Listen() {
           await sleep(gap * 1000)
           if (!alive()) return
           setStage(1)
-          await speak(c.back, 'ja')
+          await speak(c.back.replace('※', ''), 'ja')
         }
         await sleep(gap * 1000)
       }

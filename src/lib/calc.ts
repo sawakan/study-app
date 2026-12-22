@@ -15,6 +15,7 @@ const ri = (a: number, b: number) => Math.floor(Math.random() * (b - a + 1)) + a
 const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)]
 const r2 = (x: number) => Math.round(x * 100) / 100
 const r3 = (x: number) => Math.round(x * 1000) / 1000
+const r5 = (x: number) => Math.round(x * 100000) / 100000
 
 type Gen = { id: string; title: string; category: string; make: () => CalcProblem }
 
@@ -101,7 +102,7 @@ export const GENERATORS: Gen[] = [
         genId: this.id, category: this.category,
         question: `データ ${xs.join(', ')} の**${kind}**（母集団として計算）を求めよ（小数第2位まで）。`,
         answer: r2(ans), tolerance: 0.006,
-        explanation: `平均 = ${xs.join('+')} ÷ ${n} = ${r3(mean)}\n分散 = Σ(x − 平均)² ÷ n = ${r3(v)}${kind === '標準偏差' ? `\n標準偏差 = √分散 = **${r2(ans)}**` : `（**${r2(ans)}**）`}\n※標本分散（不偏分散）なら n ではなく n−1 で割る。`,
+        explanation: `平均 = ${xs.join('+')} ÷ ${n} = ${r3(mean)}\n分散 = Σ(x − 平均)² ÷ n = ${r3(v)}${kind === '標準偏差' ? `\n標準偏差 = √分散 = **${r2(ans)}**` : `（**${r2(ans)}**）`}\n※標本から母集団の分散を推定する「不偏分散」なら、n ではなく n−1 で割る。`,
       }
     },
   },
@@ -167,7 +168,7 @@ export const GENERATORS: Gen[] = [
         genId: this.id, category: this.category,
         question: `実測値 [${y.join(', ')}]、予測値 [${p.join(', ')}] のとき、**${kind}** を求めよ（小数第2位まで）。`,
         answer: r2(ans), tolerance: 0.006,
-        explanation: `誤差（予測−実測）= [${err.join(', ')}]\n${kind === 'MAE' ? `MAE = 誤差の絶対値の平均 = ${err.map((e) => Math.abs(e)).join('+')} ÷ ${n}` : `RMSE = √(誤差の2乗の平均) = √((${err.map((e) => `${e}²`).join('+')}) ÷ ${n})`} = **${r2(ans)}**\nRMSE は大きな誤差をより重く評価する。`,
+        explanation: `誤差（予測−実測）= [${err.join(', ')}]\n${kind === 'MAE' ? `MAE = 誤差の絶対値の平均 = ${err.map((e) => Math.abs(e)).join('+')} ÷ ${n}` : `RMSE = √(誤差の2乗の平均) = √((${err.map((e) => (e < 0 ? `(${e})²` : `${e}²`)).join('+')}) ÷ ${n})`} = **${r2(ans)}**\nRMSE は大きな誤差をより重く評価する。`,
       }
     },
   },
@@ -184,7 +185,7 @@ export const GENERATORS: Gen[] = [
         genId: this.id, category: this.category,
         question: `ある不正取引の割合は全体の ${prev * 100}% である。検知モデルは不正の ${sens * 100}% を陽性と判定し（感度）、正常取引の ${spec * 100}% を陰性と判定する（特異度）。陽性と判定された取引が**本当に不正である確率**を求めよ（小数第3位まで）。`,
         answer: r3(ans), tolerance: 0.0015,
-        explanation: `P(不正|陽性) = P(陽性|不正)P(不正) ÷ P(陽性)\n= ${sens}×${prev} ÷ (${sens}×${prev} + ${r3(1 - spec)}×${r3(1 - prev)})\n= ${r3(sens * prev)} ÷ ${r3(sens * prev + (1 - spec) * (1 - prev))} = **${r3(ans)}**\n元の割合（事前確率）が小さいと、性能が高くても陽性の多くが誤検知になる。`,
+        explanation: `P(不正|陽性) = P(陽性|不正)P(不正) ÷ P(陽性)\n= ${sens}×${prev} ÷ (${sens}×${prev} + ${r3(1 - spec)}×${r3(1 - prev)})\n= ${r5(sens * prev)} ÷ ${r5(sens * prev + (1 - spec) * (1 - prev))} = **${r3(ans)}**\n元の割合（事前確率）が小さいと、性能が高くても陽性の多くが誤検知になる。`,
       }
     },
   },

@@ -96,7 +96,7 @@ export const GROUPS2: Record<string, Row[]> = {
     ['cuisine', '名', '料理（の様式）', 'This restaurant serves Italian cuisine.', 'このレストランはイタリア料理を出す。'],
     ['catering', '名', '仕出し、ケータリング', 'We ordered catering for the meeting.', '会議用に仕出しを頼んだ。'],
     ['beverage', '名', '飲み物', 'Beverages are included in the price.', '飲み物は料金に含まれている。'],
-    ['refreshments', '名', '軽食', 'Refreshments will be served after the talk.', '講演の後に軽食が出る。'],
+    ['refreshments', '名', '軽い飲食物、軽食', 'Refreshments will be served after the talk.', '講演の後に軽食が出る。'],
     ['ingredient', '名', '材料', 'We use fresh local ingredients.', '新鮮な地元の材料を使っている。'],
     ['dish', '名', '料理（1品）、皿', 'This dish is very popular.', 'この料理はとても人気がある。'],
     ['banquet', '名', '宴会', 'The banquet hall holds 200 people.', 'その宴会場は200人入る。'],

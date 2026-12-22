@@ -156,7 +156,8 @@ function CardSession({
     }
   }
 
-  const front = reverse ? card.back : card.front
+  // 逆向きでは説明が問題になるので、別の呼び方（※以降）は隠す
+  const front = reverse ? card.back.split('※')[0] : card.front
   const prev = srsMap.get(card.id)
 
   return (

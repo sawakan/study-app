@@ -21,7 +21,8 @@ export function cardToMcq(card: Card, pool: Card[]): Mcq {
     id: card.id,
     exam: 'pdd',
     category: card.category,
-    question: `次の説明に当てはまる用語はどれか。\n\n> ${card.back}`,
+    // ※以降には別の呼び方が書いてあり、答えが分かってしまうので問題文には出さない
+    question: `次の説明に当てはまる用語はどれか。\n\n> ${card.back.split('※')[0]}`,
     choices: [card.front, ...wrong.map((w) => w.front)],
     answer: 0,
     explanation: `**${card.front}**：${card.back}`,

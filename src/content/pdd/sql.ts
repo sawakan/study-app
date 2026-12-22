@@ -124,7 +124,7 @@ export const SQL_TASKS: SqlTask[] = [
     explanation: '「存在しない」ものを探すのは NOT EXISTS の定番。LEFT JOIN … WHERE e.社員番号 IS NULL でも同じ結果になります。',
   },
   {
-    id: 'sql-09', title: '3つの表の結合',
+    id: 'sql-09', title: '注文と顧客の結合',
     prompt: '注文ごとの **注文番号、顧客名、注文日** を出してください。',
     answerSql: 'SELECT o.注文番号, c.顧客名, o.注文日 FROM 注文 o JOIN 顧客 c ON o.顧客番号 = c.顧客番号;',
     hint: '注文と顧客を顧客番号で結合します。',
@@ -184,7 +184,7 @@ export const SQL_TASKS: SqlTask[] = [
     prompt: '注文を注文日の順に並べ、**注文番号、注文日、その注文日までの注文件数の累計** を出してください。',
     answerSql: 'SELECT 注文番号, 注文日, COUNT(*) OVER (ORDER BY 注文日) FROM 注文 ORDER BY 注文日;',
     hint: '集約関数に OVER (ORDER BY …) を付けると累計になります。', ordered: true,
-    explanation: 'ORDER BY を付けたウィンドウは、先頭から現在の行までが集計範囲になります（累計）。',
+    explanation: 'ORDER BY を付けたウィンドウは、先頭から現在の行までが集計範囲になります（累計）。範囲を指定しない場合、並べ替えの値が同じ行はまとめて集計に入ります。1行ずつ累計したいときは ROWS UNBOUNDED PRECEDING を付けます。',
   },
   {
     id: 'sql-18', title: 'CASE 式',
@@ -275,6 +275,6 @@ export const SQL_TASKS: SqlTask[] = [
     prompt: 'ノートPC（P01）と モニター（P03）の **両方** を購入したことのある顧客の **顧客名** を出してください。',
     answerSql: "SELECT 顧客名 FROM 顧客 c WHERE EXISTS (SELECT 1 FROM 注文 o JOIN 注文明細 m ON o.注文番号 = m.注文番号 WHERE o.顧客番号 = c.顧客番号 AND m.商品コード = 'P01') AND EXISTS (SELECT 1 FROM 注文 o JOIN 注文明細 m ON o.注文番号 = m.注文番号 WHERE o.顧客番号 = c.顧客番号 AND m.商品コード = 'P03');",
     hint: "「P01を買った」と「P03を買った」の2つの条件を EXISTS で並べます。商品コード IN ('P01','P03') だと「どちらか」になってしまいます。",
-    explanation: '同じ注文で両方を買ったとは限らないので、顧客単位で2つの EXISTS を AND でつなぎます。INTERSECT（積集合）や、GROUP BY 顧客 HAVING COUNT(DISTINCT 商品コード) = 2 でも書けます。',
+    explanation: '同じ注文で両方を買ったとは限らないので、顧客単位で2つの EXISTS を AND でつなぎます。INTERSECT（積集合）や、WHERE で商品コードを P01 と P03 に絞ってから GROUP BY 顧客 HAVING COUNT(DISTINCT 商品コード) = 2 とする方法でも書けます。',
   },
 ]
