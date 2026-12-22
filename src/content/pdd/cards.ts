@@ -1,6 +1,7 @@
 import type { Card } from '../../types'
 import { hashId } from '../util'
 import { RAW2 } from './cards2'
+import { RAW3 } from './cards3'
 
 // [分野, 用語, 説明]
 const RAW: [string, string, string][] = [
@@ -156,7 +157,7 @@ const RAW: [string, string, string][] = [
   ['セキュリティ・法規', 'EU AI法', 'AI をリスクの大きさで分類し、高リスクの AI に厳しい義務を課す EU の法律。'],
 ]
 
-export const PDD_CARDS: Card[] = [...RAW, ...RAW2].map(([category, front, back]) => ({
+export const PDD_CARDS: Card[] = [...RAW, ...RAW2, ...RAW3].map(([category, front, back]) => ({
   id: `pdd-c-${hashId(front)}`,
   exam: 'pdd',
   category,

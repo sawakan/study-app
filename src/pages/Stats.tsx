@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { categoryStats, dayKey, useLogs } from '../lib/stats'
+import { categoryStats, dayKey, practiceLink, useLogs } from '../lib/stats'
 import { useApp } from '../state'
 import { EXAM_LABEL } from '../types'
 
@@ -54,7 +54,7 @@ export function Stats() {
                 <span>
                   {w.category}（{Math.round(w.recentRate * 100)}%）
                 </span>
-                <Link className="btn small" to={w.category.startsWith('単語') ? '/cards?mode=weak' : `/quiz?cat=${encodeURIComponent(w.category)}`}>
+                <Link className="btn small" to={practiceLink(w.category)}>
                   練習する
                 </Link>
               </div>

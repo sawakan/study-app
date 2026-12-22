@@ -26,6 +26,8 @@ export interface Mcq {
   answer: number
   explanation: string
   terms?: string[]
+  /** 選択肢を並べ替えず、ア〜コの記号で表示する（科目Bの組合せ問題） */
+  fixed?: boolean
 }
 
 export interface Passage {
@@ -36,6 +38,20 @@ export interface Passage {
   body: string
   minutes: number
   questions: Mcq[]
+  /** 本番形式の問題の対象試験 */
+  target?: 'DA' | 'DM'
+  /** 出題範囲の大項目 */
+  field?: string
+}
+
+/** 模擬試験の結果 */
+export interface MockResult {
+  mode: string
+  title: string
+  at: number
+  correct: number
+  total: number
+  sec: number
 }
 
 export interface SqlTask {

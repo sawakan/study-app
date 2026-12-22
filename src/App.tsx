@@ -4,10 +4,12 @@ import { AiPage } from './pages/AiPage'
 import { Calc } from './pages/Calc'
 import { Cards } from './pages/Cards'
 import { Custom } from './pages/Custom'
+import { ExamInfo } from './pages/ExamInfo'
 import { Glossary } from './pages/Glossary'
 import { Home, Menu } from './pages/Home'
 import { Listen } from './pages/Listen'
 import { Listening } from './pages/Listening'
+import { Mock } from './pages/Mock'
 import { PassagePage } from './pages/PassagePage'
 import { Quick } from './pages/Quick'
 import { Quiz } from './pages/Quiz'
@@ -27,6 +29,8 @@ function Routed() {
           <Route path="cards" element={<Cards />} />
           <Route path="quiz" element={<Quiz />} />
           <Route path="passage" element={<PassagePage />} />
+          <Route path="mock" element={<Mock />} />
+          <Route path="exam" element={<ExamInfo />} />
           <Route path="quick" element={<Quick />} />
           <Route path="stats" element={<Stats />} />
           <Route path="glossary" element={<Glossary />} />

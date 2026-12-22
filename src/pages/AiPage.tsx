@@ -16,7 +16,7 @@ const TOPIC_EXAMPLES: Record<string, string[]> = {
 function jsonPrompt(exam: 'pdd' | 'toeic', topic: string, count: number) {
   return [
     `${EXAM_LABEL[exam]}の試験対策として、「${topic}」をテーマにしたオリジナルの4択問題を${count}問作ってください。`,
-    exam === 'toeic' ? 'TOEIC Part 5 形式（英文の空欄は -------）で、解説は日本語。レベルは400〜600点。' : 'IPA の応用情報技術者試験・データベーススペシャリスト試験の午前問題と同じ水準。',
+    exam === 'toeic' ? 'TOEIC Part 5 形式（英文の空欄は -------）で、解説は日本語。レベルは400〜600点。' : 'IPA「高度情報技術データ・AI試験」の科目A-2（専門知識）の水準。応用情報技術者試験の午前よりやや専門的に。',
     `category は次のどれか：${MCQ_CATEGORIES[exam].join('、')}`,
     '出力は次の形の JSON だけにしてください（説明文やコードブロックの記号は不要）：',
     '{"items":[{"category":"...","question":"...","choices":["...","...","...","..."],"answer":0,"explanation":"..."}]}',

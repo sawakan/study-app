@@ -6,20 +6,38 @@ import { useLogs } from '../lib/stats'
 import { useApp } from '../state'
 import type { Passage } from '../types'
 
+type Tab = 'DA' | 'DM' | 'practice'
+const TAB_LABEL: Record<Tab, string> = { DA: 'DA 本番形式', DM: 'DM 本番形式', practice: '事例練習' }
+const TAB_NOTE: Record<Tab, string> = {
+  DA: '高度情報技術データ・AI試験の科目B と同じ、空欄の組合せを選ぶ形式です。1問7分ほどで解きます。',
+  DM: 'データマネジメント試験の科目B と同じ形式です。1問5分ほどで解きます。',
+  practice: '1つの事例に4問ずつ答える練習です。考え方をじっくり身につけたいときに使います。',
+}
+
 export function PassagePage() {
   const { exam } = useApp()
   const logs = useLogs(exam)
   const [open, setOpen] = useState<Passage | null>(null)
+  const [tab, setTab] = useState<Tab>('DA')
 
   if (open) return <PassageRun p={open} onExit={() => setOpen(null)} />
 
-  const list = PASSAGES[exam]
+  const list = PASSAGES[exam].filter((p) => exam !== 'pdd' || (p.target ?? 'practice') === tab)
   return (
     <div className="stack">
-      <h2>{exam === 'pdd' ? '長文問題（科目B形式・事例）' : '長文問題（Part7）'}</h2>
+      <h2>{exam === 'pdd' ? '科目B（事例問題）' : '長文問題（Part7）'}</h2>
+      {exam === 'pdd' && (
+        <div className="seg wide">
+          {(Object.keys(TAB_LABEL) as Tab[]).map((t) => (
+            <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
+              {TAB_LABEL[t]}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="muted">
         {exam === 'pdd'
-          ? '事例を読んで答える練習です。目安の時間を意識して解きましょう。'
+          ? TAB_NOTE[tab]
           : 'TOEIC の Part7 は1問1分が目安です。設問を先に読んでから本文を読むと速く解けます。'}
       </p>
       {list.map((p) => {
@@ -32,7 +50,7 @@ export function PassagePage() {
             <div>
               <b>{p.title}</b>
               <div className="muted small-text">
-                {p.questions.length}問・目安 {p.minutes} 分
+                {p.field ? `${p.field}・` : `${p.questions.length}問・`}目安 {p.minutes} 分
               </div>
             </div>
             <div className="muted small-text">

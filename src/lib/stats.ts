@@ -63,6 +63,13 @@ export function categoryStats(logs: LogEntry[]): CategoryStat[] {
     .sort((a, b) => a.recentRate - b.recentRate)
 }
 
+/** 弱点の分野を練習するページ */
+export function practiceLink(category: string): string {
+  if (category.startsWith('単語')) return '/cards?mode=weak'
+  if (category.startsWith('科目B')) return '/passage'
+  return `/quiz?cat=${encodeURIComponent(category)}`
+}
+
 export function daysUntil(date: string): number {
   const t = new Date(`${date}T00:00:00`).getTime()
   const now = new Date()

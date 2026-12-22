@@ -14,7 +14,7 @@ export default defineConfig({
       manifest: {
         name: 'スキマ学習（データ・AI／TOEIC）',
         short_name: 'スキマ学習',
-        description: 'プロフェッショナルデジタルスキル（データ・AI）試験と TOEIC の学習アプリ',
+        description: '高度情報技術データ・AI試験、データマネジメント試験と TOEIC の学習アプリ',
         lang: 'ja',
         start_url: './',
         scope: './',

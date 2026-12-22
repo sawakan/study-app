@@ -736,6 +736,8 @@ label.row {
 }
 .passage-layout {
   display: grid;
+  /* minmax(0, …)：長いプログラムの行に押し広げられず、枠の中で横スクロールさせる */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
 }
 @media (min-width: 900px) {
@@ -743,7 +745,7 @@ label.row {
     max-width: 1200px;
   }
   .passage-layout {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
   }
   .passage-body {
@@ -883,4 +885,47 @@ td.null {
   .countdown {
     font-size: 1.4rem;
   }
+}
+
+/* ───── 模擬試験 */
+.choice.picked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.nowrap {
+  white-space: nowrap;
+}
+.mock-nav {
+  margin-top: 0.9rem;
+}
+.mock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 0.35rem;
+}
+.mock-grid button {
+  min-height: 40px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.mock-grid .done {
+  background: var(--accent-soft);
+}
+.mock-grid .flag {
+  border-color: var(--warn);
+}
+.mock-grid .now {
+  outline: 2px solid var(--accent);
+}
+details.card > summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+/* 事例の本文の表・プログラムが、スマホの幅からはみ出さないように */
+.md table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }

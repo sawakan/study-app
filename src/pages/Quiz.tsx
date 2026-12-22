@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { McqRunner } from '../components/McqRunner'
-import { useContent } from '../content'
+import { A1_CATEGORY, DM_CATEGORIES, useContent } from '../content'
 import { shuffle, useLogs, useSrs, wrongItemIds } from '../lib/stats'
 import { useApp } from '../state'
 import type { Mcq } from '../types'
@@ -14,10 +14,13 @@ const MODE_LABEL: Record<Mode, string> = {
   due: '復習の期限が来た問題',
 }
 
+type Scope = 'da' | 'dm' | 'a1'
+const SCOPE_LABEL: Record<Scope, string> = { da: 'DA 科目A-2', dm: 'DM 科目A', a1: 'DA 科目A-1' }
+
 export function Quiz() {
   const { exam } = useApp()
   const [params, setParams] = useSearchParams()
-  const { mcqs } = useContent(exam)
+  const { mcqs: main, a1 } = useContent(exam)
   const logs = useLogs(exam)
   const srs = useSrs(exam)
   const [session, setSession] = useState<Mcq[] | null>(null)
@@ -25,6 +28,11 @@ export function Quiz() {
   const [runKey, setRunKey] = useState(0)
   const cat = params.get('cat') || ''
   const mode = (params.get('mode') as Mode) || 'random'
+  const scope: Scope = cat === A1_CATEGORY ? 'a1' : (params.get('scope') as Scope) || 'da'
+  const mcqs = useMemo(
+    () => (exam !== 'pdd' || scope === 'da' ? main : scope === 'a1' ? a1 : main.filter((q) => DM_CATEGORIES.includes(q.category))),
+    [exam, scope, main, a1],
+  )
 
   const categories = useMemo(() => [...new Set(mcqs.map((q) => q.category))], [mcqs])
   const pool = useMemo(() => {
@@ -67,6 +75,27 @@ export function Quiz() {
     <div className="stack">
       <h2>{exam === 'pdd' ? '4択問題（科目A形式）' : '4択問題（Part5 短文穴埋め）'}</h2>
       <div className="card stack">
+        {exam === 'pdd' && (
+          <label>
+            試験の科目
+            <div className="seg wide">
+              {(Object.keys(SCOPE_LABEL) as Scope[]).map((s) => (
+                <button
+                  key={s}
+                  className={scope === s ? 'on' : ''}
+                  onClick={() => {
+                    const p = new URLSearchParams(params)
+                    p.set('scope', s)
+                    p.delete('cat')
+                    setParams(p, { replace: true })
+                  }}
+                >
+                  {SCOPE_LABEL[s]}
+                </button>
+              ))}
+            </div>
+          </label>
+        )}
         <label>
           出し方
           <div className="seg wide">

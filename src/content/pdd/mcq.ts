@@ -1,6 +1,8 @@
 import type { Mcq } from '../../types'
 import { hashId } from '../util'
 import { RAW2 } from './mcq2'
+import { RAW3 } from './mcq3'
+import { RAW_A1 } from './a1'
 
 interface Raw {
   c: string
@@ -743,7 +745,7 @@ const RAW: Raw[] = [
   },
 ]
 
-export const PDD_MCQS: Mcq[] = [...RAW, ...RAW2].map((r) => ({
+export const PDD_MCQS: Mcq[] = [...RAW, ...RAW2, ...RAW3, ...RAW_A1].map((r) => ({
   id: `pdd-q-${hashId(r.q)}`,
   exam: 'pdd',
   category: r.c,

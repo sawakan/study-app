@@ -46,7 +46,7 @@ export function SettingsPage() {
 
   async function resetAll() {
     if (!confirm('学習の記録・自作の問題をすべて消します。元に戻せません。よろしいですか？')) return
-    await Promise.all([db.srs.clear(), db.logs.clear(), db.custom.clear()])
+    await Promise.all([db.srs.clear(), db.logs.clear(), db.custom.clear(), db.kv.delete('mocks')])
     setMsg('学習の記録を消しました')
   }
 
@@ -76,7 +76,7 @@ export function SettingsPage() {
           </div>
         ))}
         <p className="muted small-text">
-          データ・AI試験は2027年度の夏〜秋に始まる予定です（日程は未発表）。仮の日付を入れているので、発表されたら変更してください。
+          高度情報技術データ・AI試験とデータマネジメント試験は「2027年秋以降」の開始で、日程はまだ発表されていません。2027年10月1日を仮に入れているので、発表されたら変更してください。
         </p>
       </section>
 

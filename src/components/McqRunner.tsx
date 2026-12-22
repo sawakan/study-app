@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Md } from '../lib/md'
+import { choiceLabels } from '../lib/labels'
 import { shuffle } from '../lib/stats'
 import { speak, stopSpeaking } from '../lib/tts'
 import { record } from '../srs'
@@ -19,7 +20,8 @@ interface Props {
 
 /** 選択肢を毎回並べ替えて表示する（正解の位置を覚えてしまわないように） */
 function shuffled(q: Mcq) {
-  const order = shuffle(q.choices.map((_, i) => i))
+  const base = q.choices.map((_, i) => i)
+  const order = q.fixed ? base : shuffle(base)
   return { order, answer: order.indexOf(q.answer) }
 }
 
@@ -46,6 +48,7 @@ export function McqRunner({ items, kind = 'mcq', onFinish, speakable, showSummar
     )
   }
 
+  const labels = choiceLabels(q)
   const answered = picked !== null
   const isCorrect = answered && picked === layout.answer
 
@@ -92,7 +95,7 @@ export function McqRunner({ items, kind = 'mcq', onFinish, speakable, showSummar
           }
           return (
             <button key={i} className={cls} onClick={() => choose(i)} disabled={answered && i !== picked && i !== layout.answer}>
-              <span className="choice-label">{'ABCD'[i]}</span>
+              <span className="choice-label">{labels[i]}</span>
               <span>{q.choices[orig]}</span>
             </button>
           )
@@ -100,7 +103,7 @@ export function McqRunner({ items, kind = 'mcq', onFinish, speakable, showSummar
       </div>
       {answered && (
         <div className={`feedback ${isCorrect ? 'ok' : 'ng'}`}>
-          <strong>{isCorrect ? '⭕ 正解！' : `❌ 不正解（正解は ${'ABCD'[layout.answer]}）`}</strong>
+          <strong>{isCorrect ? '⭕ 正解！' : `❌ 不正解（正解は ${labels[layout.answer]}）`}</strong>
           <Md text={q.explanation} />
           {q.terms && q.terms.length > 0 && (
             <div className="row wrap terms">

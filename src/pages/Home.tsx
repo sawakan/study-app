@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useContent } from '../content'
-import { categoryStats, dayKey, daysUntil, streak, todayCount, useLogs, useSrs } from '../lib/stats'
+import { categoryStats, dayKey, daysUntil, practiceLink, streak, todayCount, useLogs, useSrs } from '../lib/stats'
 import { useApp } from '../state'
 import { EXAM_LABEL } from '../types'
 
@@ -47,6 +47,11 @@ export function Home() {
             <div className="muted small-text">
               {settings.examDate[exam]}（<Link to="/settings">変更</Link>）
             </div>
+            {exam === 'pdd' && (
+              <div className="muted small-text">
+                「2027年秋以降」の開始で、日程は未発表です。<Link to="/exam">試験の内容</Link>
+              </div>
+            )}
           </div>
           <div className="ring" style={{ ['--p' as string]: `${pct}` }}>
             <div>
@@ -63,7 +68,7 @@ export function Home() {
             🃏 復習カード {due > 0 && <span className="badge">{due}</span>}
           </Link>
           {weak && (
-            <Link className="btn" to={`/quiz?cat=${encodeURIComponent(weak.category)}`}>
+            <Link className="btn" to={practiceLink(weak.category)}>
               🎯 弱点：{weak.category}
             </Link>
           )}
@@ -130,7 +135,10 @@ export function Home() {
 export const MENU_ITEMS = [
   { to: '/cards', icon: '🃏', title: '一問一答カード', desc: '忘れかけた頃にもう一度出ます', exams: ['pdd', 'toeic'] },
   { to: '/quiz', icon: '✏️', title: '4択問題', desc: 'データ・AI：科目A形式／TOEIC：Part5', exams: ['pdd', 'toeic'] },
-  { to: '/passage', icon: '📄', title: '長文問題', desc: 'データ・AI：科目B形式／TOEIC：Part7', exams: ['pdd', 'toeic'] },
+  { to: '/passage', icon: '📄', title: '科目B（事例問題）', desc: '本番と同じ「組合せ」形式', exams: ['pdd'] },
+  { to: '/passage', icon: '📄', title: '長文問題', desc: 'Part7形式', exams: ['toeic'] },
+  { to: '/mock', icon: '📝', title: '模擬試験', desc: '本番の問題数と時間で解く', exams: ['pdd'] },
+  { to: '/exam', icon: 'ℹ️', title: '試験の内容', desc: 'DA・DM の形式と学習の順番', exams: ['pdd'] },
   { to: '/quick', icon: '⏱️', title: '3分だけモード', desc: '開いてすぐ5問', exams: ['pdd', 'toeic'] },
   { to: '/listening', icon: '🎧', title: 'リスニング', desc: 'Part2・Part3/4・書き取り', exams: ['toeic'] },
   { to: '/listen', icon: '🔊', title: '読み上げモード', desc: '歩きながら耳で覚える', exams: ['pdd', 'toeic'] },
@@ -140,7 +148,7 @@ export const MENU_ITEMS = [
   { to: '/glossary', icon: '📖', title: '用語集・単語帳', desc: '検索して確認', exams: ['pdd', 'toeic'] },
   { to: '/stats', icon: '📊', title: '弱点の見える化', desc: '分野ごとの正答率', exams: ['pdd', 'toeic'] },
   { to: '/ai', icon: '🤖', title: 'AIで問題を作る', desc: 'テーマを指定して問題を追加', exams: ['pdd', 'toeic'] },
-  { to: '/custom', icon: '📝', title: '自分で問題を追加', desc: '作成・読み込み・書き出し', exams: ['pdd', 'toeic'] },
+  { to: '/custom', icon: '➕', title: '自分で問題を追加', desc: '作成・読み込み・書き出し', exams: ['pdd', 'toeic'] },
   { to: '/settings', icon: '⚙️', title: '設定', desc: '試験日・通知・AI・データの引っ越し', exams: ['pdd', 'toeic'] },
 ]
 
@@ -149,7 +157,7 @@ export function MenuGrid() {
   return (
     <div className="menu-grid">
       {MENU_ITEMS.filter((m) => m.exams.includes(exam)).map((m) => (
-        <Link key={m.to} to={m.to} className="menu-item">
+        <Link key={m.title} to={m.to} className="menu-item">
           <span className="menu-icon">{m.icon}</span>
           <span className="menu-title">{m.title}</span>
           <span className="menu-desc">{m.desc}</span>
